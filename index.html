@@ -18,7 +18,7 @@
     }
     .card {
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 16px;
@@ -47,6 +47,7 @@
     }
     .meta {
       min-width: 0;
+      flex: 1;
     }
     .label {
       font-size: 12px;
@@ -54,10 +55,15 @@
       margin-bottom: 4px;
     }
     .value {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: 0.3px;
-      word-break: break-all;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .value::-webkit-scrollbar {
+      display: none;
     }
     button.copy-btn {
       flex-shrink: 0;
@@ -84,22 +90,18 @@
     <div class="row">
       <div class="meta">
         <div class="label">IBAN (საქართველოს ბანკი)</div>
-        <div class="value" id="iban">GE05BG0000000606009093</div> 45
+        <div class="value" id="iban-bog">GE05BG000000060600909345</div>
       </div>
-      <button class="copy-btn" data-target="iban" type="button">კოპირება</button>
+      <button class="copy-btn" data-target="iban-bog" type="button">კოპირება</button>
     </div>
 
-
- "row">
+    <div class="row">
       <div class="meta">
         <div class="label">IBAN (TBC ბანკი)</div>
-        <div class="value" id="iban">GE23TB7061745068100008</div> 45
+        <div class="value" id="iban-tbc">GE23TB706174506810000845</div>
       </div>
-      <button class="copy-btn" data-target="iban" type="button">კოპირება</button>
+      <button class="copy-btn" data-target="iban-tbc" type="button">კოპირება</button>
     </div>
-
-
-    
 
     <div class="row">
       <div class="meta">
