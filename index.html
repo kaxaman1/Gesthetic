@@ -2,10 +2,157 @@
 <html lang="ka">
 <head>
   <meta charset="UTF-8">
-  <title>ჩემი პირველი გვერდი</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>რეკვიზიტები</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+    p.sub {
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      margin-bottom: 12px;
+    }
+    .meta {
+      min-width: 0;
+    }
+    .label {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .value {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      word-break: break-all;
+    }
+    button.copy-btn {
+      flex-shrink: 0;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #2563eb;
+      color: #fff;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+    button.copy-btn:hover { background: #1d4ed8; }
+    button.copy-btn:active { transform: scale(0.97); }
+    button.copy-btn.copied { background: #16a34a; }
+  </style>
 </head>
 <body>
-  <h1>გამარჯობა! საიტი მუშაობს 🎉</h1>
-  <p>ეს გვერდი გაშვებულია GitHub Pages-ზე.</p>
+  <main class="card">
+    <h1>საბანკო და პირადი მონაცემები</h1>
+    <p class="sub">დააჭირე „კოპირებას“ სასურველი მონაცემის ასაღებად</p>
+
+    <div class="row">
+      <div class="meta">
+        <div class="label">IBAN (საქართველოს ბანკი)</div>
+        <div class="value" id="iban">GE05BG0000000606009093</div> 45
+      </div>
+      <button class="copy-btn" data-target="iban" type="button">კოპირება</button>
+    </div>
+
+
+ "row">
+      <div class="meta">
+        <div class="label">IBAN (TBC ბანკი)</div>
+        <div class="value" id="iban">GE23TB7061745068100008</div> 45
+      </div>
+      <button class="copy-btn" data-target="iban" type="button">კოპირება</button>
+    </div>
+
+
+    
+
+    <div class="row">
+      <div class="meta">
+        <div class="label">პირადი ნომერი</div>
+        <div class="value" id="pid">01001084070</div>
+      </div>
+      <button class="copy-btn" data-target="pid" type="button">კოპირება</button>
+    </div>
+
+    <div class="row">
+      <div class="meta">
+        <div class="label">მიმღები</div>
+        <div class="value" id="recipient">გვანცა ჩქარეული</div>
+      </div>
+      <button class="copy-btn" data-target="recipient" type="button">კოპირება</button>
+    </div>
+  </main>
+
+  <script>
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.dataset.target);
+        if (!target) return;
+        const text = target.textContent.trim();
+        try {
+          await copyText(text);
+          const original = btn.textContent;
+          btn.textContent = "დაკოპირდა ✓";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove("copied");
+          }, 1600);
+        } catch {
+          btn.textContent = "შეცდომა";
+        }
+      });
+    });
+  </script>
 </body>
 </html>
